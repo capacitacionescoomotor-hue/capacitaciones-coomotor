@@ -16,17 +16,14 @@ import { PremioUsuarioModule } from './premio-usuario/premio-usuario.module';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-
     TypeOrmModule.forRoot({
       type: 'postgres',
-      //url: process.env.DATABASE_URL,
-       host: process.env.DB_HOST,
-       port: Number(process.env.DB_PORT),
-       username: process.env.DB_USER,
-       password: process.env.DB_PASS,
-       database: process.env.DB_NAME,
+      url: process.env.DATABASE_URL, // ← usa esto
+      ssl: {
+        rejectUnauthorized: false,   // ← Railway lo requiere
+      },
       autoLoadEntities: true,
-      synchronize: true, // ⚠️ Cambia a true solo en desarrollo local
+      synchronize: true,
       logging: true,
     }),
     RolesModule,
